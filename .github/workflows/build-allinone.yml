@@ -1,0 +1,77 @@
+name: 构建与测试聚合音源
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*/*.js'
+      - 'allinone/**'
+      - 'BuildAggregate.py'
+      - 'CreateLatest.py'
+      - 'tests/**'
+      - '.github/workflows/build-allinone.yml'
+  pull_request:
+    paths:
+      - '*/*.js'
+      - 'allinone/**'
+      - 'BuildAggregate.py'
+      - 'CreateLatest.py'
+      - 'tests/**'
+      - '.github/workflows/build-allinone.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: allinone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build without executing upstream scripts
+        run: python BuildAggregate.py
+      - name: Validate JavaScript and offline runtime tests
+        run: |
+          node --check allinone/latest.js
+          node --test tests/test_aggregate.mjs tests/test_bundle.mjs
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests
+      - name: Check committed bundle
+        if: github.event_name == 'pull_request'
+        run: |
+          python BuildAggregate.py --check
+          git diff --exit-code -- allinone
+          test -z "$(git ls-files --others --exclude-standard -- allinone)"
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh deterministic bundle after upstream changes
+        run: |
+          python BuildAggregate.py
+          git add allinone/*.js allinone/manifest.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'build: 自动刷新全音源聚合脚本'
+            git push origin HEAD:main
+          fi

@@ -278,6 +278,9 @@ def discover_sources(root=ROOT):
     global_paths = defaultdict(Counter)
     for latest in sorted(root.glob('*/latest.js')):
         name = latest.parent.name
+        # 聚合文件内嵌相同上游，不重复计入可用性报告或改变接口路径权重。
+        if name == 'allinone':
+            continue
         text = latest.read_text(encoding='utf-8', errors='ignore')
         target_paths = {
             host: counts for host, counts in extract_targets(text).items()

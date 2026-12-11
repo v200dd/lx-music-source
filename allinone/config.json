@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "repository": "https://github.com/v200dd/lx-music-source",
+  "source_order": [
+    "qingliang", "xinglan", "helloworld", "jiexiang", "juhe", "huibq",
+    "hyw", "xinghai", "fish", "changqing", "feichangdao", "flower",
+    "grass", "huanyin", "suyin", "qdy", "yuningxi"
+  ],
+  "defaults": {
+    "initTimeoutMs": 4500,
+    "attemptTimeoutMs": 4000,
+    "totalTimeoutMs": 18000,
+    "hedgeDelayMs": 300,
+    "maxParallel": 2,
+    "maxConcurrentHttp": 6,
+    "cooldownMs": 60000,
+    "failureThreshold": 2,
+    "cacheTtlMs": 60000,
+    "maxCacheEntries": 64,
+    "verifyAudio": true,
+    "disabledProviders": [],
+    "preferredProviders": [],
+    "debug": false
+  }
+}

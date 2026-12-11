@@ -81,6 +81,9 @@ class NoiseAndTargetTests(unittest.TestCase):
             (root / 'archive' / 'dead').mkdir(parents=True)
             (root / 'archive' / 'dead' / 'latest.js').write_text(
                 'const u = "https://dead.example/";', encoding='utf-8')
+            (root / 'allinone').mkdir()
+            (root / 'allinone/latest.js').write_text(
+                'const u = "https://aggregate-only.example/";', encoding='utf-8')
 
             sources, targets = probe.discover_sources(root)
             self.assertEqual(sources, [('live', ['api.live.example'])])

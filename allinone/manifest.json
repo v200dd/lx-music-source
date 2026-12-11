@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "provider_count": 17,
+  "providers": [
+    {
+      "id": "qingliang",
+      "version": "2.1.0",
+      "name": "轻量音源（四平台多源并行）",
+      "path": "qingliang/2.1.0.js",
+      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
+      "bytes": 26416
+    },
+    {
+      "id": "xinglan",
+      "version": "4.0.2",
+      "name": "星澜聚合音源 (StellarWave)",
+      "path": "xinglan/4.0.2.js",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "bytes": 74386
+    },
+    {
+      "id": "helloworld",
+      "version": "260925",
+      "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "path": "helloworld/260925.js",
+      "sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
+      "bytes": 21421
+    },
+    {
+      "id": "jiexiang",
+      "version": "2.3.0",
+      "name": "杰翔聚合音源",
+      "path": "jiexiang/2.3.0.js",
+      "sha256": "a4f25710ea8c993e20626df2345fb933607eb4b91b794bd323f954e7085b94df",
+      "bytes": 91493
+    },
+    {
+      "id": "juhe",
+      "version": "3",
+      "name": "聚合API接口 (CF)",
+      "path": "juhe/3.js",
+      "sha256": "f7a661f01af7ea23035d5fac3b89d7c756372fc8a64bbfd649918f8a101cbf33",
+      "bytes": 994
+    },
+    {
+      "id": "huibq",
+      "version": "1.2.0",
+      "name": "Huibq_lxmusic源",
+      "path": "huibq/1.2.0.js",
+      "sha256": "a9adeb456690b523008038224091cee31977606302d79082eb06adb3c75c9146",
+      "bytes": 2727
+    },
+    {
+      "id": "hyw",
+      "version": "1.2.0",
+      "name": "HYWmusic_公益版",
+      "path": "hyw/1.2.0.js",
+      "sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
+      "bytes": 12082
+    },
+    {
+      "id": "xinghai",
+      "version": "3.2.23",
+      "name": "星海音乐源",
+      "path": "xinghai/3.2.23.js",
+      "sha256": "32354bd9c539e15c96cf3c3bbeff862ea446b17097eb40730ed0a14b3f400cee",
+      "bytes": 25535
+    },
+    {
+      "id": "fish",
+      "version": "1.9.0",
+      "name": "fish_music",
+      "path": "fish/1.9.0.js",
+      "sha256": "a711e152c4f28c32fd46b38839a70f476e0b669905773a90e2ce63246136af47",
+      "bytes": 639619
+    },
+    {
+      "id": "changqing",
+      "version": "1.3.0",
+      "name": "长青SVIP音源",
+      "path": "changqing/1.3.0.js",
+      "sha256": "6a942987c1e111a113376fbf8ff9fb677c487058f16ce792779c72f69c4ed6de",
+      "bytes": 27645
+    },
+    {
+      "id": "feichangdao",
+      "version": "5",
+      "name": "非常刀",
+      "path": "feichangdao/5.js",
+      "sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
+      "bytes": 17846
+    },
+    {
+      "id": "flower",
+      "version": "1",
+      "name": "野花🌷",
+      "path": "flower/1.js",
+      "sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
+      "bytes": 10057
+    },
+    {
+      "id": "grass",
+      "version": "1",
+      "name": "野草🌾",
+      "path": "grass/1.js",
+      "sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
+      "bytes": 9176
+    },
+    {
+      "id": "huanyin",
+      "version": "3",
+      "name": "幻音音源",
+      "path": "huanyin/3.js",
+      "sha256": "4a81129240ecae3ebf6b42f28c73e2d37bbcb6fccac9a73a401d90cdd36bee5f",
+      "bytes": 7316
+    },
+    {
+      "id": "suyin",
+      "version": "1",
+      "name": "溯音音源",
+      "path": "suyin/1.js",
+      "sha256": "d10c9c28823b5c2ce4e3fef3b25b8ff16d2d165bd0883e2b866900ef7c0dc0ee",
+      "bytes": 17656
+    },
+    {
+      "id": "qdy",
+      "version": "9.3",
+      "name": "全豆要[聚合音源]",
+      "path": "qdy/9.3.js",
+      "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
+      "bytes": 31090
+    },
+    {
+      "id": "yuningxi",
+      "version": "1.2.5",
+      "name": "lx-玉宁熙-Pro",
+      "path": "yuningxi/1.2.5.js",
+      "sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
+      "bytes": 144621
+    }
+  ]
+}

@@ -44,5 +44,9 @@ def main():
         else:
             print(f'❌ {source}: {version}.js 不存在')
 
+    # 聚合产物只读取上游版本文件，不把自己放入 VERSIONS，避免递归打包。
+    from BuildAggregate import build
+    build()
+
 if __name__ == '__main__':
     main()

@@ -6,6 +6,27 @@
 > [!TIP]
 > 每种音源包含两个链接，第一个是GitHub原始链接，第二个是加速链接（供访问 GitHub 受限的用户使用）。
 
+<a id="allinone"></a>
+### AllInOne（本复刻仓库统一聚合入口）
+
+```
+https://raw.githubusercontent.com/v200dd/lx-music-source/main/allinone/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/v200dd/lx-music-source/main/allinone/latest.js
+```
+
+将上面任一地址填入洛雪的「设置 → 自定义源 → 在线导入」，然后选中「v200dd 全音源聚合」。
+短链接的目标也填此 JS 地址，不要填仓库网页或 ZIP。
+
+聚合包含 `CreateLatest.py` 中的全部 17 个在维护音源，不包含 `archive/`。
+按平台与所选音质匹配线路，支持超时换源、最多两条取链任务并行、失败冷却和短时缓存；
+不会绕过原源的账号要求，也不会把失效接口变成可用接口。
+这是播放音源，不是歌单同步服务，其他设备仍需各自导入。
+
+构建、参数和测试见 [聚合脚本说明](allinone/README.md)。
+
 <a id="changqing"></a>
 ### ChangQing
 
