@@ -110,6 +110,7 @@ function runFakeProvider(scope, options) {
     }
     if (behavior.mode === 'throw') throw new Error(`${id}: sync failure`);
     if (behavior.mode === 'reject') return Promise.reject(new Error(`${id}: failure`));
+    if (behavior.mode === 'reject-plain') return Promise.reject(behavior.reason);
     if (behavior.mode === 'hang') return new Promise(() => {});
 
     if (behavior.mode === 'interval') {
@@ -138,6 +139,9 @@ function runFakeProvider(scope, options) {
           { method: 'GET', headers: { 'x-test-provider': id } },
           (error, response, body) => {
             state.callbacks.push({ id, ordinal, body });
+            if (!error && behavior.mode === 'network-async-reject') {
+              return (async () => { await 0; throw new Error(`${id}: async callback failure`); })();
+            }
             if (behavior.mode !== 'network') return;
             if (error) return reject(error);
             try {
@@ -409,6 +413,33 @@ test('主音源同步或异步失败后按顺序 fallback', testOptions, async (
       assert.deepEqual(callIds(subject), ['a', 'b']);
     });
   }
+});
+
+test('无拒绝原因或拒绝原因是假值时也会换源，缓存只保存有效地址', testOptions, async (t) => {
+  for (const reason of [undefined, null, false, 0, '']) {
+    await t.test(String(reason), async (st) => {
+      const subject = await fixture(st, [provider('a', { mode: 'reject-plain', reason }), provider('b')], {
+        config: { preferredProviders: ['a', 'b'], cacheTtlMs: 1000 },
+      });
+      assert.equal(await subject.request(), 'https://audio.invalid/b.mp3');
+      assert.equal(await subject.request(), 'https://audio.invalid/b.mp3');
+      assert.deepEqual(callIds(subject), ['a', 'b']);
+    });
+  }
+});
+
+test('异步 HTTP 回调拒绝后立即换源，不等待单源超时', testOptions, async (t) => {
+  const subject = await fixture(t, [
+    provider('a', { mode: 'network-async-reject', requests: 2 }),
+    provider('b'),
+  ], { config: { preferredProviders: ['a', 'b'], attemptTimeoutMs: 1500, totalTimeoutMs: 2400 } });
+  const result = observe(subject.request());
+  await waitFor(() => subject.http.length === 2, '主源应发起两个 HTTP 请求');
+  subject.http[0].respond();
+  assert.equal(await within(result, 700, '异步回调失败后应立即换源'), 'https://audio.invalid/b.mp3');
+  assert.deepEqual(callIds(subject), ['a', 'b']);
+  assert.equal(subject.http[1].cancelCalls, 1);
+  assert.equal(subject.activeHttp().length, 0);
 });
 
 test('不支持的平台、音质或 action 明确拒绝且不调用音源', testOptions, async (t) => {

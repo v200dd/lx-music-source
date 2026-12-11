@@ -40,7 +40,7 @@ python3 BuildAggregate.py
 python3 BuildAggregate.py --check
 ```
 
-输出 `allinone/latest.js`、`allinone/1.0.0.js` 和 `allinone/manifest.json`。
+输出 `allinone/latest.js`、`allinone/<版本号>.js` 和 `allinone/manifest.json`。
 后者记录打包的源、版本和原始文件 SHA-256，不表示在线探测通过。
 
 更新 `CreateLatest.py` 的上游版本后，运行 `python3 CreateLatest.py` 会同时刷新独立源和聚合产物。

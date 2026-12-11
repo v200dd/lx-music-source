@@ -66,7 +66,8 @@
         try {
           // 统一兼容 resp.body 与第三个 body 参数，不修改宿主返回对象。
           if (response && response.body === undefined && body !== undefined) response = Object.assign({}, response, { body: body });
-          callback(error, response, body === undefined && response ? response.body : body);
+          var returned = callback(error, response, body === undefined && response ? response.body : body);
+          if (returned && typeof returned.then === 'function') NativePromise.resolve(returned).catch(instance.fail);
         } catch (error) { instance.fail(error); }
       }
     }
@@ -137,6 +138,7 @@
       }
     };
     instance.fail = function (error) {
+      if (instance.dead) return;
       log(provider.id + ': ' + errorText(error));
       if (!initialized) { initialized = true; timerClear(initTimer); rejectInit(error); }
       if (instance.rejectJob) instance.rejectJob(error);
@@ -266,19 +268,20 @@
     return new NativePromise(function (resolve, reject) {
       var settled = false;
       var timer;
-      function finish(error, url) {
+      function finish(success, value) {
         if (settled) return;
         settled = true;
         timerClear(timer);
         jobs.delete(cancel);
         instance.rejectJob = null;
         instance.dispose();
-        if (error) reject(error); else resolve(url);
+        if (success) resolve(value);
+        else reject(value || new Error('音源未提供错误原因'));
       }
-      function cancel() { finish(cancellation()); }
+      function cancel() { finish(false, cancellation()); }
       jobs.add(cancel);
-      instance.rejectJob = function (error) { finish(error); };
-      timer = timerSet(function () { finish(new Error('单源取链超时')); }, Math.max(1, Math.min(config.attemptTimeoutMs, remaining)));
+      instance.rejectJob = function (error) { finish(false, error); };
+      timer = timerSet(function () { finish(false, new Error('单源取链超时')); }, Math.max(1, Math.min(config.attemptTimeoutMs, remaining)));
       instance.ready.then(function () {
         if (settled) return;
         if (!supports(instance.sources, event)) throw new Error('该音源当前不支持所选平台或音质');
@@ -289,8 +292,8 @@
         if (typeof url !== 'string' || url.length > 2048 || !/^https?:\/\/[^\s/?#]+(?:[/?#][^\s]*)?$/i.test(url.trim())) throw new Error('音源未返回有效的 HTTP 音频地址');
         return verifyAudio(instance, url.trim());
       }).then(function (url) {
-        if (!settled) finish(null, url);
-      }).catch(function (error) { finish(error); });
+        if (!settled) finish(true, url);
+      }).catch(function (error) { finish(false, error); });
     });
   }
 
