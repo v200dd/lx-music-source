@@ -1,9 +1,9 @@
 {
   "hosts": {
     "103.79.184.97": {
-      "consecutive_failures": 1,
-      "last_error": "timeout",
-      "last_status": "异常"
+      "consecutive_failures": 0,
+      "last_error": null,
+      "last_status": "可用"
     },
     "106.55.0.102": {
       "consecutive_failures": 0,
@@ -96,8 +96,8 @@
       "last_status": "异常"
     },
     "api.nki.pw": {
-      "consecutive_failures": 0,
-      "last_error": null,
+      "consecutive_failures": 1,
+      "last_error": "timeout",
       "last_status": "异常"
     },
     "api.qishui.com": {
@@ -106,9 +106,9 @@
       "last_status": "可用"
     },
     "api.vkeys.cn": {
-      "consecutive_failures": 0,
-      "last_error": null,
-      "last_status": "可用"
+      "consecutive_failures": 1,
+      "last_error": "timeout",
+      "last_status": "异常"
     },
     "api.vsaa.cn": {
       "consecutive_failures": 0,
@@ -168,7 +168,7 @@
     "cyapi.top": {
       "consecutive_failures": 0,
       "last_error": null,
-      "last_status": "可用"
+      "last_status": "异常"
     },
     "ffapi.cn": {
       "consecutive_failures": 0,
@@ -181,9 +181,9 @@
       "last_status": "可用"
     },
     "lxmusicapi.onrender.com": {
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "timeout",
-      "last_status": "异常"
+      "last_status": "失效"
     },
     "m-api.ceseet.me": {
       "consecutive_failures": 0,
@@ -236,9 +236,9 @@
       "last_status": "异常"
     },
     "ncm.kangqiovo.com": {
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "timeout",
-      "last_status": "异常"
+      "last_status": "失效"
     },
     "oiapi.net": {
       "consecutive_failures": 0,
@@ -251,8 +251,8 @@
       "last_status": "失效"
     },
     "qt.haitangw.net": {
-      "consecutive_failures": 1,
-      "last_error": "timeout",
+      "consecutive_failures": 0,
+      "last_error": null,
       "last_status": "异常"
     },
     "source.shiqianjiang.cn": {
@@ -276,9 +276,9 @@
       "last_status": "可用"
     },
     "yy.kxwa.top": {
-      "consecutive_failures": 0,
-      "last_error": null,
-      "last_status": "可用"
+      "consecutive_failures": 1,
+      "last_error": "timeout",
+      "last_status": "异常"
     },
     "yy.zddyr.top": {
       "consecutive_failures": 2,
@@ -304,8 +304,8 @@
     "grass": "异常",
     "helloworld": "可用",
     "huanyin": "可用",
-    "huibq": "异常",
-    "hyw": "异常",
+    "huibq": "失效",
+    "hyw": "可用",
     "jiexiang": "可用",
     "juhe": "异常",
     "qdy": "可用",
@@ -314,5 +314,5 @@
     "xinghai": "可用",
     "xinglan": "可用"
   },
-  "updated_at": "2026-12-27 04:42"
+  "updated_at": "2026-12-28 05:19"
 }
